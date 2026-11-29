@@ -4,6 +4,7 @@ from sqlalchemy.exc import SQLAlchemyError
 
 from app.extensions import db
 from app.services.collaboration_service import (
+    get_all_collaborations,
     get_partner_collaborations,
     get_collaboration_by_id,
     create_collaboration,
@@ -174,3 +175,26 @@ def change_collaboration_status(collaboration_id):
             "status": "error",
             "message": "Database error."
         }), 500
+
+# GET: List all collaborations
+@collaborations_bp.route(
+    "/collaborations",
+    methods=["GET"]
+)
+def list_all_collaborations():
+    try:
+        collaborations = get_all_collaborations()
+
+        return jsonify({
+            "status": "success",
+            "count": len(collaborations),
+            "collaborations": collaborations
+        }), 200
+
+    except SQLAlchemyError:
+        db.session.rollback()
+        return jsonify({
+            "status": "error",
+            "message": "Database error."
+        }), 500
+

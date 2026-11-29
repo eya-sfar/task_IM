@@ -1,9 +1,11 @@
 
 from flask_sqlalchemy import SQLAlchemy
 from flask_migrate import Migrate
+from flask_jwt_extended import JWTManager
 
 # Initialize extensions independently
 # of the Flask application.
 
 db = SQLAlchemy()
+jwt = JWTManager()
 migrate = Migrate()

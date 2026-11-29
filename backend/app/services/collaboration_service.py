@@ -87,6 +87,20 @@ def get_partner_collaborations(partner_id):
     ]
 
 
+def get_all_collaborations():
+    statement = (
+        select(Collaboration)
+        .order_by(Collaboration.created_at.desc())
+    )
+
+    collaborations = db.session.execute(statement).scalars().all()
+
+    return [
+        serialize_collaboration(item)
+        for item in collaborations
+    ]
+
+
 def get_collaboration_by_id(collaboration_id):
     collaboration = db.session.get(Collaboration, collaboration_id)
 

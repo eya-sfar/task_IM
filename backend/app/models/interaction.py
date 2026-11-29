@@ -36,6 +36,12 @@ class Interaction(db.Model):
         db.ForeignKey("users.id", ondelete="SET NULL"),
         nullable=True
     )
+    # User who actually performed the interaction
+    performed_by_user_id = db.Column(
+        db.Integer,
+        db.ForeignKey("users.id", ondelete="SET NULL"),
+        nullable=True
+    )
 
     # Preserve the actor's identity if their account is deleted
     actor_name_snapshot = db.Column(db.String(150))
