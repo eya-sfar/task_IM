@@ -9,6 +9,8 @@ import {
 import { useState } from "react";
 import { useCollaborations } from "../hooks/useCollaborations";
 
+import CollaborationForm from "../components/collaborations/CollaborationForm";
+
 export default function CollaborationsPage() {
   const {
     collaborations,
@@ -18,6 +20,7 @@ export default function CollaborationsPage() {
   } = useCollaborations();
 
   const [search, setSearch] = useState("");
+  const [showForm, setShowForm] = useState(false);
 
   const filteredCollaborations = collaborations.filter((item) =>
     item.title.toLowerCase().includes(search.toLowerCase())
@@ -43,6 +46,7 @@ export default function CollaborationsPage() {
 
         <button
           type="button"
+          onClick={() => setShowForm(true)}
           className="inline-flex items-center gap-2 rounded-xl bg-[#F07832] px-5 py-3 text-sm font-semibold text-white transition hover:bg-[#D96827]"
         >
           <Plus size={18} />
@@ -170,6 +174,14 @@ export default function CollaborationsPage() {
           </div>
         )}
       </div>
+            {showForm && (
+        <CollaborationForm
+            onClose={() => setShowForm(false)}
+            onSuccess={() => {
+            loadCollaborations();
+            }}
+        />
+        )}
     </div>
   );
 }

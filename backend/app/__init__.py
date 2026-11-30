@@ -44,6 +44,7 @@ def create_app():
     from app.routes.users import users_bp
     from app.routes.departments  import departments_bp
     from app.routes.auth import auth_bp
+    from app.routes.analytics import analytics_bp
     app.register_blueprint(health_bp, url_prefix="/api")
     app.register_blueprint(partners_bp, url_prefix="/api")
     app.register_blueprint(contacts_bp, url_prefix="/api")
@@ -54,5 +55,6 @@ def create_app():
     app.register_blueprint(users_bp, url_prefix="/api")
     app.register_blueprint(departments_bp, url_prefix="/api")
     app.register_blueprint(auth_bp, url_prefix="/api")
+    app.register_blueprint(analytics_bp, url_prefix="/api")
 
     return app
