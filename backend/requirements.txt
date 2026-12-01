@@ -7,3 +7,4 @@ python-dotenv
 Flask-Cors
 openpyxl
 Flask-JWT-Extended
+gunicorn
