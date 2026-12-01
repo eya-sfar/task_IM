@@ -1,7 +1,7 @@
 
 import api from "./api";
 import type {
-  Contact,
+  
   ContactsResponse,
   CreateContactInput,
 } from "../types/contact";

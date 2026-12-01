@@ -330,34 +330,6 @@ function InfoItem({ icon, label, value }: InfoItemProps) {
 }
 
 // Temporary section for features not yet integrated
-interface ComingSoonSectionProps {
-  icon: ReactNode;
-  title: string;
-  description: string;
-}
 
-function ComingSoonSection({
-  icon,
-  title,
-  description,
-}: ComingSoonSectionProps) {
-  return (
-    <div className="flex min-h-[300px] flex-col items-center justify-center rounded-2xl border border-dashed border-[#EAE3D9] bg-white px-6 text-center">
-      <div className="mb-4 rounded-2xl bg-[#FFF0E5] p-4 text-[#D96827]">
-        {icon}
-      </div>
 
-      <h2 className="text-xl font-semibold text-[#29251F]">
-        {title}
-      </h2>
 
-      <p className="mt-2 max-w-md text-sm leading-6 text-[#81796F]">
-        {description}
-      </p>
-
-      <span className="mt-5 rounded-full bg-[#F5F0EA] px-3 py-1 text-xs font-medium text-[#81796F]">
-        Coming soon
-      </span>
-    </div>
-  );
-}
